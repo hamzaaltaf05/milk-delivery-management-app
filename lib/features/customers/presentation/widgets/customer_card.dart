@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../app/database.dart';
-import '../../settings/domain/settings_provider.dart';
-import '../domain/customer_provider.dart';
-import '../../../shared/utils/formatters.dart';
+import '../../../../app/database.dart';
+import '../../../../features/settings/domain/settings_provider.dart';
+import '../../domain/customer_provider.dart';
+import '../../../../shared/utils/formatters.dart';
 
 class CustomerCard extends StatelessWidget {
   final Customer customer;

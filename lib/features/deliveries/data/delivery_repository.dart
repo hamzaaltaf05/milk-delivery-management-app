@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 import '../../../app/database.dart';
 
@@ -51,7 +52,7 @@ class DeliveryRepository {
       customerId: customerId,
       vendorId: vendorId,
       deliveryDate: deliveryDate,
-      quantity: quantity,
+      quantity: Value(quantity),
       status: Value(status),
       rateAtDelivery: rateAtDelivery,
       notes: Value(notes),

@@ -204,7 +204,7 @@ class DeliveryDao extends DatabaseAccessor<AppDatabase>
               d.deliveryDate.like('$month%') &
               d.status.equals('delivered')))
         .get();
-    return rows.fold(0.0, (sum, d) => sum + d.quantity);
+    return rows.fold<double>(0.0, (sum, d) => sum + d.quantity);
   }
 
   Future<List<String>> getRecentDates(String vendorId, int limit) async {
@@ -266,7 +266,7 @@ class BillDao extends DatabaseAccessor<AppDatabase> with _$BillDaoMixin {
     final rows = await (select(bills)
           ..where((b) => b.vendorId.equals(vendorId)))
         .get();
-    return rows.fold(0.0, (sum, b) => sum + b.balanceCf);
+    return rows.fold<double>(0.0, (sum, b) => sum + b.balanceCf);
   }
 }
 
@@ -290,7 +290,7 @@ class PaymentDao extends DatabaseAccessor<AppDatabase>
               p.customerId.equals(customerId) &
               p.monthApplied.equals(month)))
         .get();
-    return rows.fold(0.0, (sum, p) => sum + p.amount);
+    return rows.fold<double>(0.0, (sum, p) => sum + p.amount);
   }
 
   Future<void> insertPayment(PaymentsCompanion payment) =>
