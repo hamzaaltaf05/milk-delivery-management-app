@@ -71,7 +71,7 @@ class DashboardScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F7FF),
+      backgroundColor: const Color(0xFFFFFDFB),
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,19 +121,19 @@ class DashboardScreen extends ConsumerWidget {
                   physics: const NeverScrollableScrollPhysics(),
                   crossAxisSpacing: 12,
                   mainAxisSpacing: 12,
-                  childAspectRatio: 1.5,
+                  childAspectRatio: 1.4,
                   children: [
                     SummaryCard(
                       label: "Today's Deliveries",
                       value: '${stats.todayCount}',
-                      color: const Color(0xFF1565C0),
+                      color: const Color(0xFF7F121B),
                       icon: Icons.local_shipping,
                       onTap: () => context.push('/deliveries/daily'),
                     ),
                     SummaryCard(
                       label: 'Month Total',
                       value: AppFormatters.formatQty(stats.monthQty),
-                      color: const Color(0xFF6A1B9A),
+                      color: const Color(0xFFB08B57),
                       icon: Icons.water_drop,
                       onTap: () => context.go('/reports'),
                     ),
@@ -142,15 +142,15 @@ class DashboardScreen extends ConsumerWidget {
                       value:
                           AppFormatters.formatCurrency(stats.outstanding),
                       color: stats.outstanding > 0
-                          ? const Color(0xFFC62828)
-                          : const Color(0xFF2E7D32),
+                          ? const Color(0xFF8C3332)
+                          : const Color(0xFF38523D),
                       icon: Icons.account_balance_wallet,
                       onTap: () => context.go('/billing'),
                     ),
                     SummaryCard(
                       label: 'Active Customers',
                       value: '${stats.totalCustomers}',
-                      color: const Color(0xFF00695C),
+                      color: const Color(0xFF8B4513),
                       icon: Icons.people,
                       onTap: () => context.go('/customers'),
                     ),
@@ -163,11 +163,11 @@ class DashboardScreen extends ConsumerWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(14),
                     gradient: const LinearGradient(
-                      colors: [Color(0xFF1565C0), Color(0xFF1976D2)],
+                      colors: [Color(0xFF7F121B), Color(0xFF91141E)],
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF1565C0).withOpacity(0.4),
+                        color: const Color(0xFF7F121B).withOpacity(0.4),
                         blurRadius: 12,
                         offset: const Offset(0, 6),
                       ),
@@ -229,12 +229,12 @@ class DashboardScreen extends ConsumerWidget {
                           leading: Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF1565C0)
+                              color: const Color(0xFF7F121B)
                                   .withOpacity(0.1),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: const Icon(Icons.calendar_today,
-                                color: Color(0xFF1565C0), size: 20),
+                                color: Color(0xFF7F121B), size: 20),
                           ),
                           title: Text(
                             AppFormatters.formatDisplayDate2(date),
@@ -244,7 +244,7 @@ class DashboardScreen extends ConsumerWidget {
                           subtitle: const Text('Delivery session'),
                           trailing: const Icon(Icons.chevron_right),
                           onTap: () {
-                            context.push('/deliveries/daily');
+                            context.push('/deliveries/daily?date=$date');
                           },
                         ),
                       )),

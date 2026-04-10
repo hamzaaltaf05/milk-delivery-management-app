@@ -62,25 +62,25 @@ class MonthlyBillScreen extends ConsumerWidget {
                   _MiniStat(
                     label: 'Total Qty',
                     value: AppFormatters.formatQty(state.totalQty),
-                    color: const Color(0xFF1565C0),
+                    color: const Color(0xFF7F121B),
                     icon: Icons.water_drop,
                   ),
                   _MiniStat(
                     label: 'Total Billed',
                     value: AppFormatters.formatCurrency(state.totalBilled),
-                    color: const Color(0xFF6A1B9A),
+                    color: const Color(0xFFB08B57),
                     icon: Icons.receipt,
                   ),
                   _MiniStat(
                     label: 'Collected',
                     value: AppFormatters.formatCurrency(state.totalCollected),
-                    color: const Color(0xFF2E7D32),
+                    color: const Color(0xFF38523D),
                     icon: Icons.check_circle,
                   ),
                   _MiniStat(
                     label: 'Outstanding',
                     value: AppFormatters.formatCurrency(state.totalOutstanding),
-                    color: const Color(0xFFC62828),
+                    color: const Color(0xFF8C3332),
                     icon: Icons.warning,
                   ),
                 ],
@@ -102,15 +102,15 @@ class MonthlyBillScreen extends ConsumerWidget {
                         itemCount: state.bills.length,
                         itemBuilder: (ctx, i) {
                           final bill = state.bills[i];
-                          final status = billingService.getBillStatus(bill);
+                          final status = billingService.getBillStatus(bill.bill);
                           return _BillTile(
-                            bill: bill,
+                            billWithCustomer: bill,
                             status: status,
                             onTap: () => context.push(
-                              '/billing/${bill.customerId}',
+                              '/billing/${bill.bill.customerId}',
                               extra: {
                                 'month': state.selectedMonth,
-                                'bill': bill,
+                                'bill': bill.bill,
                               },
                             ),
                           );
@@ -132,7 +132,7 @@ class _MonthPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final date = AppFormatters.parseDbMonth(selectedMonth);
     return Container(
-      color: const Color(0xFF1565C0),
+      color: const Color(0xFF7F121B),
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -220,14 +220,15 @@ class _MiniStat extends StatelessWidget {
 }
 
 class _BillTile extends StatelessWidget {
-  final Bill bill;
+  final BillWithCustomer billWithCustomer;
   final String status;
   final VoidCallback onTap;
   const _BillTile(
-      {required this.bill, required this.status, required this.onTap});
+      {required this.billWithCustomer, required this.status, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
+    final bill = billWithCustomer.bill;
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
@@ -235,7 +236,7 @@ class _BillTile extends StatelessWidget {
             const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         onTap: onTap,
         title: Text(
-          bill.customerId, // Customer name resolved in parent ideally
+          billWithCustomer.customerName,
           style: const TextStyle(fontWeight: FontWeight.w600),
         ),
         subtitle: Text(

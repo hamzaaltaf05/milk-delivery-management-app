@@ -99,7 +99,7 @@ class _DeliveryRowState extends State<DeliveryRow> {
                 radius: 20,
                 backgroundColor: isNoMilk
                     ? Colors.grey
-                    : const Color(0xFF1565C0),
+                    : const Color(0xFF7F121B),
                 child: Text(
                   AppFormatters.getInitials(widget.customer.name),
                   style: const TextStyle(

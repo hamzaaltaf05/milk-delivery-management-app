@@ -26,7 +26,11 @@ class BillDetailScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Bill Details'),
+        title: detailAsync.when(
+          data: (d) => Text(d.customerName ?? 'Bill Details'),
+          loading: () => const Text('Bill Details'),
+          error: (_, __) => const Text('Error'),
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -91,25 +95,25 @@ class BillDetailScreen extends ConsumerWidget {
                           : () async {
                               // We need a Customer object – fetch from context
                               // For now build a minimal one from stored values
-                              await ShareService.shareBill(
-                                bill: bill,
-                                customer: Customer(
-                                  id: customerId,
-                                  vendorId: vendor.id,
-                                  name: 'Customer',
-                                  phone: '',
-                                  address: null,
-                                  rate: bill.amount /
-                                      (bill.totalQty == 0 ? 1 : bill.totalQty),
-                                  defaultQty: 1,
-                                  balance: 0,
-                                  notes: null,
-                                  isActive: 1,
-                                  createdAt: '',
-                                  updatedAt: '',
-                                ),
-                                vendor: vendor,
-                              );
+                                await ShareService.shareBill(
+                                  bill: bill,
+                                  customer: Customer(
+                                    id: customerId,
+                                    vendorId: vendor.id,
+                                    name: detail.customerName ?? 'Customer',
+                                    phone: '',
+                                    address: null,
+                                    rate: bill.amount /
+                                        (bill.totalQty == 0 ? 1 : bill.totalQty),
+                                    defaultQty: 1,
+                                    balance: 0,
+                                    notes: null,
+                                    isActive: 1,
+                                    createdAt: '',
+                                    updatedAt: '',
+                                  ),
+                                  vendor: vendor,
+                                );
                             },
                       icon: const Icon(Icons.share),
                       label: const Text('Share Bill'),
@@ -252,7 +256,7 @@ class _BillCalculationBox extends StatelessWidget {
         ? 0.0
         : bill.amount / bill.totalQty;
     return Card(
-      color: const Color(0xFFF0F4FF),
+      color: const Color(0xFFFFF9EE),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -264,7 +268,7 @@ class _BillCalculationBox extends StatelessWidget {
             const Divider(height: 20),
             _BillRow('Total Quantity',
                 AppFormatters.formatQty(bill.totalQty)),
-            _BillRow('Rate', 'Rs. ${rate.toStringAsFixed(2)}/L'),
+            _BillRow('Rate', 'Rs ${rate.toStringAsFixed(2)}/L'),
             _BillRow(
                 'Amount', AppFormatters.formatCurrency(bill.amount)),
             _BillRow('Previous Balance',

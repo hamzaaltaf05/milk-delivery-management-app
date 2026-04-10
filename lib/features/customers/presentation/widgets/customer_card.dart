@@ -33,7 +33,7 @@ class CustomerCard extends StatelessWidget {
               CircleAvatar(
                 radius: 24,
                 backgroundColor: customer.isActive == 1
-                    ? const Color(0xFF1565C0)
+                    ? const Color(0xFF7F121B)
                     : Colors.grey,
                 child: Text(
                   AppFormatters.getInitials(customer.name),
@@ -86,7 +86,7 @@ class CustomerCard extends StatelessWidget {
                             size: 12, color: Colors.blue[300]),
                         const SizedBox(width: 3),
                         Text(
-                          'Rs. ${customer.rate}/L · ${customer.defaultQty}L/day',
+                          'Rs ${customer.rate}/L · ${customer.defaultQty}L/day',
                           style: TextStyle(
                               color: Colors.grey[600], fontSize: 12),
                         ),

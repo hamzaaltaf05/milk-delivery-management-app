@@ -62,7 +62,10 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/deliveries/daily',
       name: 'daily-entry',
-      builder: (context, state) => const DailyEntryScreen(),
+      builder: (context, state) {
+        final date = state.uri.queryParameters['date'];
+        return DailyEntryScreen(initialDate: date);
+      },
     ),
     GoRoute(
       path: '/billing/:customerId',

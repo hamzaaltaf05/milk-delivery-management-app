@@ -39,7 +39,7 @@ class StatusBadge extends StatelessWidget {
   (Color, String, IconData) _getConfig(String status) {
     switch (status.toLowerCase()) {
       case 'paid':
-        return (const Color(0xFF2E7D32), 'Paid', Icons.check_circle);
+        return (const Color(0xFF38523D), 'Paid', Icons.check_circle);
       case 'partial':
         return (const Color(0xFFF57F17), 'Partial', Icons.remove_circle);
       case 'due':
@@ -47,7 +47,7 @@ class StatusBadge extends StatelessWidget {
       case 'no_milk':
         return (Colors.grey, 'No Milk', Icons.block);
       case 'delivered':
-        return (const Color(0xFF1565C0), 'Delivered', Icons.local_shipping);
+        return (const Color(0xFF7F121B), 'Delivered', Icons.local_shipping);
       default:
         return (Colors.grey, status, Icons.circle);
     }

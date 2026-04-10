@@ -133,7 +133,7 @@ class _PaymentFormSheetState extends ConsumerState<PaymentFormSheet> {
               autofocus: true,
               decoration: const InputDecoration(
                 labelText: 'Amount (Rs) *',
-                prefixIcon: Icon(Icons.currency_rupee),
+                prefixIcon: Icon(Icons.payments_outlined),
               ),
               keyboardType:
                   const TextInputType.numberWithOptions(decimal: true),
