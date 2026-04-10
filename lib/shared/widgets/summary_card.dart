@@ -49,7 +49,7 @@ class SummaryCard extends StatelessWidget {
                       color: Colors.white.withOpacity(0.6), size: 14),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             Text(
               value,
               style: const TextStyle(

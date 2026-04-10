@@ -5,15 +5,16 @@ import '../../domain/delivery_provider.dart';
 import '../widgets/delivery_row.dart';
 
 class DailyEntryScreen extends ConsumerWidget {
-  const DailyEntryScreen({super.key});
+  final String? initialDate;
+  const DailyEntryScreen({super.key, this.initialDate});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(dailyEntryProvider);
-    final notifier = ref.read(dailyEntryProvider.notifier);
+    final state = ref.watch(dailyEntryProvider(initialDate));
+    final notifier = ref.read(dailyEntryProvider(initialDate).notifier);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F7FF),
+      backgroundColor: const Color(0xFFFFFDFB),
       appBar: AppBar(
         title: const Text('Daily Entry'),
         actions: [
@@ -61,9 +62,9 @@ class DailyEntryScreen extends ConsumerWidget {
                     value: state.rows.isEmpty
                         ? 0
                         : state.enteredCount / state.rows.length,
-                    backgroundColor: Colors.blue[100],
+                    backgroundColor: const Color(0xFF7F121B).withOpacity(0.2),
                     valueColor: const AlwaysStoppedAnimation(
-                        Color(0xFF1565C0)),
+                        Color(0xFF7F121B)),
                     minHeight: 6,
                     borderRadius: BorderRadius.circular(3),
                   ),
@@ -124,7 +125,7 @@ class _DateSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: const Color(0xFF1565C0),
+      color: const Color(0xFF7F121B),
       padding: const EdgeInsets.fromLTRB(8, 8, 8, 16),
       child: Column(
         children: [

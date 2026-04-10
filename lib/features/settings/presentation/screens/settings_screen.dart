@@ -125,7 +125,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     controller: _rateCtrl,
                     decoration: const InputDecoration(
                       labelText: 'Default Rate (Rs/L) *',
-                      prefixIcon: Icon(Icons.currency_rupee),
+                      prefixIcon: Icon(Icons.payments_outlined),
                     ),
                     keyboardType: const TextInputType.numberWithOptions(
                         decimal: true),
@@ -179,7 +179,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               child: Column(
                 children: [
                   const Icon(Icons.water_drop,
-                      color: Color(0xFF1565C0), size: 32),
+                      color: Color(0xFF7F121B), size: 32),
                   const SizedBox(height: 8),
                   const Text('Milk Delivery Manager',
                       style: TextStyle(

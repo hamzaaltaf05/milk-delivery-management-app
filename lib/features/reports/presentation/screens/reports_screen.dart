@@ -117,7 +117,7 @@ class ReportsScreen extends ConsumerWidget {
                       label: 'Total Customers',
                       value: '${data.totalCustomers}',
                       icon: Icons.people,
-                      color: const Color(0xFF1565C0),
+                      color: const Color(0xFF7F121B),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -126,7 +126,7 @@ class ReportsScreen extends ConsumerWidget {
                       label: 'Active',
                       value: '${data.activeCustomers}',
                       icon: Icons.person,
-                      color: const Color(0xFF2E7D32),
+                      color: const Color(0xFF38523D),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -135,7 +135,7 @@ class ReportsScreen extends ConsumerWidget {
                       label: 'Outstanding',
                       value: AppFormatters.formatCurrency(data.outstanding),
                       icon: Icons.warning,
-                      color: const Color(0xFFC62828),
+                      color: const Color(0xFF8C3332),
                       small: true,
                     ),
                   ),
@@ -225,7 +225,7 @@ class ReportsScreen extends ConsumerWidget {
                                 Expanded(
                                   flex: 2,
                                   child: Text(
-                                    'Rs.${r.billed.toStringAsFixed(0)}',
+                                    'Rs ${r.billed.toStringAsFixed(0)}',
                                     textAlign: TextAlign.right,
                                     style: const TextStyle(fontSize: 12),
                                   ),
@@ -233,13 +233,13 @@ class ReportsScreen extends ConsumerWidget {
                                 Expanded(
                                   flex: 2,
                                   child: Text(
-                                    'Rs.${r.collected.toStringAsFixed(0)}',
+                                    'Rs ${r.collected.toStringAsFixed(0)}',
                                     textAlign: TextAlign.right,
                                     style: TextStyle(
                                         fontSize: 12,
                                         color: r.collected >= r.billed
-                                            ? const Color(0xFF2E7D32)
-                                            : const Color(0xFFC62828),
+                                            ? const Color(0xFF38523D)
+                                            : const Color(0xFF8C3332),
                                         fontWeight: FontWeight.w600),
                                   ),
                                 ),

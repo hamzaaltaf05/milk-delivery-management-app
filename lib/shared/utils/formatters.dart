@@ -26,7 +26,7 @@ class AppFormatters {
   static String formatDisplayMonth2(String dbMonth) =>
       _displayMonthFormat.format(_monthFormat.parse(dbMonth));
 
-  static String formatCurrency(double amount) => 'Rs. ${_currencyFormat.format(amount)}';
+  static String formatCurrency(double amount) => 'Rs ${_currencyFormat.format(amount)}';
 
   static String formatQty(double qty) => '${_qtyFormat.format(qty)} L';
 

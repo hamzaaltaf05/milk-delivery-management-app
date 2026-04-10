@@ -217,10 +217,10 @@ class _FilterChip extends StatelessWidget {
       label: Text(label),
       selected: selected,
       onSelected: onSelected,
-      selectedColor: const Color(0xFF1565C0).withOpacity(0.15),
-      checkmarkColor: const Color(0xFF1565C0),
+      selectedColor: const Color(0xFF7F121B).withOpacity(0.15),
+      checkmarkColor: const Color(0xFF7F121B),
       labelStyle: TextStyle(
-        color: selected ? const Color(0xFF1565C0) : Colors.grey[700],
+        color: selected ? const Color(0xFF7F121B) : Colors.grey[700],
         fontWeight: selected ? FontWeight.bold : FontWeight.normal,
         fontSize: 13,
       ),

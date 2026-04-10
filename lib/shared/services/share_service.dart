@@ -14,7 +14,7 @@ class ShareService {
 Customer: ${customer.name}
 ─────────────────────────
 Total Quantity:    ${AppFormatters.formatQty(bill.totalQty)}
-Rate:              Rs. ${bill.amount / (bill.totalQty == 0 ? 1 : bill.totalQty)}/L
+Rate:              Rs ${bill.amount / (bill.totalQty == 0 ? 1 : bill.totalQty)}/L
 Amount:            ${AppFormatters.formatCurrency(bill.amount)}
 Previous Balance:  ${AppFormatters.formatCurrency(bill.balanceBf)}
 Payments Received: ${AppFormatters.formatCurrency(bill.paidAmount)}

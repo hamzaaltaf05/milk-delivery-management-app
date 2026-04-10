@@ -26,9 +26,15 @@ final billingServiceProvider = Provider<BillingService>((ref) {
 // Monthly Bill State
 // ─────────────────────────────────────────────────────────────
 
+class BillWithCustomer {
+  final Bill bill;
+  final String customerName;
+  BillWithCustomer({required this.bill, required this.customerName});
+}
+
 class MonthlyBillState {
   final String selectedMonth;
-  final List<Bill> bills;
+  final List<BillWithCustomer> bills;
   final bool isGenerating;
   final bool isLoading;
 
@@ -40,17 +46,17 @@ class MonthlyBillState {
   });
 
   double get totalQty =>
-      bills.fold(0.0, (s, b) => s + b.totalQty);
+      bills.fold(0.0, (s, b) => s + b.bill.totalQty);
   double get totalBilled =>
-      bills.fold(0.0, (s, b) => s + b.amount);
+      bills.fold(0.0, (s, b) => s + b.bill.amount);
   double get totalCollected =>
-      bills.fold(0.0, (s, b) => s + b.paidAmount);
+      bills.fold(0.0, (s, b) => s + b.bill.paidAmount);
   double get totalOutstanding =>
-      bills.fold(0.0, (s, b) => s + (b.balanceCf > 0 ? b.balanceCf : 0));
+      bills.fold(0.0, (s, b) => s + (b.bill.balanceCf > 0 ? b.bill.balanceCf : 0));
 
   MonthlyBillState copyWith({
     String? selectedMonth,
-    List<Bill>? bills,
+    List<BillWithCustomer>? bills,
     bool? isGenerating,
     bool? isLoading,
   }) =>
@@ -84,7 +90,17 @@ class MonthlyBillNotifier
     state = state.copyWith(isLoading: true);
     final bills = await _billingRepo.getBillsForMonth(
         _vendorId, state.selectedMonth);
-    state = state.copyWith(bills: bills, isLoading: false);
+    
+    // Fetch customers to get names
+    final customers = await _customerRepo.getAllCustomers(_vendorId);
+    final nameMap = {for (var c in customers) c.id: c.name};
+
+    final billsWithCustomers = bills.map((b) => BillWithCustomer(
+      bill: b,
+      customerName: nameMap[b.customerId] ?? 'Unknown',
+    )).toList();
+
+    state = state.copyWith(bills: billsWithCustomers, isLoading: false);
   }
 
   void changeMonth(String month) {
@@ -125,12 +141,14 @@ final monthlyBillProvider = StateNotifierProvider.autoDispose<
 
 class BillDetailState {
   final Bill? bill;
+  final String? customerName;
   final List<Delivery> deliveries;
   final double totalPaid;
   final bool isLoading;
 
   const BillDetailState({
     this.bill,
+    this.customerName,
     this.deliveries = const [],
     this.totalPaid = 0,
     this.isLoading = false,
@@ -138,12 +156,14 @@ class BillDetailState {
 
   BillDetailState copyWith({
     Bill? bill,
+    String? customerName,
     List<Delivery>? deliveries,
     double? totalPaid,
     bool? isLoading,
   }) =>
       BillDetailState(
         bill: bill ?? this.bill,
+        customerName: customerName ?? this.customerName,
         deliveries: deliveries ?? this.deliveries,
         totalPaid: totalPaid ?? this.totalPaid,
         isLoading: isLoading ?? this.isLoading,
@@ -154,12 +174,21 @@ final billDetailProvider = FutureProvider.autoDispose
     .family<BillDetailState, ({String customerId, String month})>(
         (ref, params) async {
   final repo = ref.watch(billingRepositoryProvider);
+  final customerRepo = ref.watch(customerRepositoryProvider);
+  
   final bill =
       await repo.getBillForCustomerMonth(params.customerId, params.month);
   final deliveries =
       await repo.getDeliveriesForCustomerMonth(params.customerId, params.month);
   final paid =
       await repo.getTotalPaidForMonth(params.customerId, params.month);
+  
+  final customer = await customerRepo.getById(params.customerId);
+
   return BillDetailState(
-      bill: bill, deliveries: deliveries, totalPaid: paid);
+    bill: bill,
+    customerName: customer?.name,
+    deliveries: deliveries,
+    totalPaid: paid,
+  );
 });

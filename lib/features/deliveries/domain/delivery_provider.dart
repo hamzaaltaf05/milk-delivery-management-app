@@ -103,9 +103,13 @@ class DailyEntryNotifier extends StateNotifier<DailyEntryState> {
   final String _vendorId;
 
   DailyEntryNotifier(
-      this._deliveryRepo, this._customerRepo, this._vendorId)
-      : super(DailyEntryState(selectedDate: DateTime.now())) {
-    _loadForDate(DateTime.now());
+      this._deliveryRepo, this._customerRepo, this._vendorId,
+      {String? initialDate})
+      : super(DailyEntryState(
+            selectedDate: initialDate != null
+                ? AppFormatters.parseDbDate(initialDate)
+                : DateTime.now())) {
+    _loadForDate(state.selectedDate);
   }
 
   Future<void> _loadForDate(DateTime date) async {
@@ -198,11 +202,11 @@ class DailyEntryNotifier extends StateNotifier<DailyEntryState> {
   }
 }
 
-final dailyEntryProvider =
-    StateNotifierProvider.autoDispose<DailyEntryNotifier, DailyEntryState>(
-        (ref) {
+final dailyEntryProvider = StateNotifierProvider.autoDispose
+    .family<DailyEntryNotifier, DailyEntryState, String?>((ref, initialDate) {
   final deliveryRepo = ref.watch(deliveryRepositoryProvider);
   final customerRepo = ref.watch(customerRepositoryProvider);
   final vendor = ref.watch(currentVendorProvider);
-  return DailyEntryNotifier(deliveryRepo, customerRepo, vendor?.id ?? '');
+  return DailyEntryNotifier(deliveryRepo, customerRepo, vendor?.id ?? '',
+      initialDate: initialDate);
 });

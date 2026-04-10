@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  static const Color primaryBlue = Color(0xFF1565C0);
-  static const Color accentBlue = Color(0xFF42A5F5);
-  static const Color successGreen = Color(0xFF2E7D32);
-  static const Color warningAmber = Color(0xFFF57F17);
-  static const Color errorRed = Color(0xFFC62828);
-  static const Color surfaceLight = Color(0xFFF8FAFF);
+  static const Color primaryMaroon = Color(0xFF7F121B);
+  static const Color antiqueGold = Color(0xFFB08B57);
+  static const Color champagneWhite = Color(0xFFFFFDFB);
+  static const Color successGreen = Color(0xFF38523D);
+  static const Color warningAmber = Color(0xFFA67635);
+  static const Color errorRed = Color(0xFF8C3332);
+  static const Color surfaceLight = Color(0xFFFFFDFB);
 
   static ThemeData get lightTheme {
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: primaryBlue,
+      seedColor: primaryMaroon,
       brightness: Brightness.light,
-      primary: primaryBlue,
-      secondary: accentBlue,
+      primary: primaryMaroon,
+      secondary: antiqueGold,
       surface: Colors.white,
       error: errorRed,
     );
@@ -23,7 +24,7 @@ class AppTheme {
       colorScheme: colorScheme,
       fontFamily: 'Roboto',
       appBarTheme: AppBarTheme(
-        backgroundColor: primaryBlue,
+        backgroundColor: primaryMaroon,
         foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
@@ -40,7 +41,7 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: primaryBlue,
+          backgroundColor: primaryMaroon,
           foregroundColor: Colors.white,
           minimumSize: const Size(double.infinity, 52),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -49,24 +50,24 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: primaryBlue,
+          foregroundColor: primaryMaroon,
           minimumSize: const Size(88, 48),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-          side: const BorderSide(color: primaryBlue),
+          side: const BorderSide(color: primaryMaroon),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: primaryBlue, width: 2),
+          borderSide: const BorderSide(color: primaryMaroon, width: 2),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         filled: true,
         fillColor: surfaceLight,
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: primaryBlue,
+        backgroundColor: primaryMaroon,
         foregroundColor: Colors.white,
         elevation: 4,
       ),
@@ -79,7 +80,7 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        selectedItemColor: primaryBlue,
+        selectedItemColor: primaryMaroon,
         unselectedItemColor: Colors.grey,
         elevation: 8,
         type: BottomNavigationBarType.fixed,

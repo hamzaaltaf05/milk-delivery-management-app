@@ -158,7 +158,7 @@ class _AddEditCustomerScreenState
                     controller: _rateCtrl,
                     decoration: const InputDecoration(
                       labelText: 'Rate (Rs/L) *',
-                      prefixIcon: Icon(Icons.currency_rupee),
+                      prefixIcon: Icon(Icons.payments_outlined),
                     ),
                     keyboardType: const TextInputType.numberWithOptions(
                         decimal: true),
